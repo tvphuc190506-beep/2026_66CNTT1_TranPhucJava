@@ -16,12 +16,14 @@ public class TruongPhongKiThuat extends TruongPhong {
                               LocalDate ngayBoNhiem, double heSoPhuCap,
                               String chuyenNganh, int soDuAn) {
         super(maTP, hoTen, ngaySinh, soDienThoai, ngayBoNhiem, heSoPhuCap);
-        this.chuyenNganh = chuyenNganh;
-        this.soDuAn = soDuAn;
+        setChuyenNganh(chuyenNganh);
+        setSoDuAn(soDuAn);
     }
 
-    // Luong = luong cua truong phong + phu cap theo so du an
     public double tinhPhuCapDuAn() {
+        if (soDuAn < 0) {
+            throw new IllegalArgumentException("So du an khong hop le.");
+        }
         return soDuAn * PHU_CAP_MOI_DU_AN;
     }
 
@@ -38,12 +40,25 @@ public class TruongPhongKiThuat extends TruongPhong {
     }
 
     public void quanLyDuAn() {
+        if (soDuAn <= 0) {
+            throw new IllegalStateException(getHoTen() + " hien khong co du an nao de quan ly.");
+        }
         System.out.println(getHoTen() + " dang quan ly " + soDuAn + " du an.");
     }
 
     public String getChuyenNganh() { return chuyenNganh; }
-    public void setChuyenNganh(String chuyenNganh) { this.chuyenNganh = chuyenNganh; }
+    public void setChuyenNganh(String chuyenNganh) {
+        if (chuyenNganh == null || chuyenNganh.isBlank()) {
+            throw new IllegalArgumentException("Chuyen nganh khong duoc de trong.");
+        }
+        this.chuyenNganh = chuyenNganh.trim();
+    }
 
     public int getSoDuAn() { return soDuAn; }
-    public void setSoDuAn(int soDuAn) { this.soDuAn = soDuAn; }
+    public void setSoDuAn(int soDuAn) {
+        if (soDuAn < 0) {
+            throw new IllegalArgumentException("So du an khong duoc am.");
+        }
+        this.soDuAn = soDuAn;
+    }
 }
